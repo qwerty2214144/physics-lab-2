@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Physics <span>Lab</span></div>
+        <p>Тренажёр решения физических задач</p>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">ТВОЯ ФИЗИЧЕСКАЯ ЛАБОРАТОРИЯ</p>
+            <h1>Учись решать задачи<br>шаг за шагом</h1>
+            <p>Выбирай тему, заполняй данные и проверяй своё решение.</p>
+        </section>
+
+        <section class="panel">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                <div>
+                    <h2>Выбери раздел</h2>
+                    <p>Сначала определимся с темой задачи.</p>
+                </div>
+            </div>
+
+            <select id="topicSelect" class="main-select">
+    <option value="">Выбери раздел физики</option>
+
+    <optgroup label="Механика">
+        <option value="uniform">Равномерное движение</option>
+        <option value="accelerated">Равноускоренное движение</option>
+        <option value="freefall">Свободное падение</option>
+        <option value="circular">Движение по окружности</option>
+        <option value="forces">Силы и законы Ньютона</option>
+        <option value="energy">Работа, мощность и энергия</option>
+    </optgroup>
+
+    <optgroup label="Молекулярная физика и термодинамика">
+        <option value="molecular">Основы МКТ</option>
+        <option value="heat">Количество теплоты</option>
+        <option value="gas">Идеальный газ</option>
+        <option value="thermodynamics">Первый закон термодинамики</option>
+    </optgroup>
+
+    <optgroup label="Оптика">
+        <option value="reflection">Отражение света</option>
+        <option value="refraction">Преломление света</option>
+        <option value="lenses">Линзы</option>
+    </optgroup>
+
+    <optgroup label="Электричество">
+        <option value="current">Электрический ток</option>
+        <option value="ohm">Закон Ома</option>
+        <option value="circuits">Соединение проводников</option>
+        <option value="electrostatics">Электростатика</option>
+    </optgroup>
+</select>
+</section>
+
+<section id="workspace" class="panel hidden">
+            <!-- Выбор схемы -->
+<div class="step-title">
+    <span class="step-number">2</span>
+    <div>
+        <h2>Выбери схему задачи</h2>
+        <p>Можно решать без схемы или выбрать подходящую иллюстрацию.</p>
+    </div>
+</div>
+
+<div class="scheme-panel">
+    <select id="schemeSelect" class="main-select">
+        <option value="none">Решать без схемы</option>
+    </select>
+
+    <p id="schemeNotice" class="scheme-notice">
+        Сначала выбери раздел физики.
+    </p>
+
+    <div id="schemeEditor" class="scheme-editor hidden">
+        <div class="scheme-heading">
+            <strong id="schemeTitle">Схема задачи</strong>
+            <span>Нажми на схему, чтобы разместить обозначение.</span>
+        </div>
+
+        <div class="scheme-canvas-wrap">
+            <svg
+                id="physicsSvg"
+                class="physics-svg"
+                viewBox="0 0 600 320"
+                role="img"
+                aria-label="Интерактивная физическая схема"
+            >
+                <g id="schemeBase"></g>
+                <g id="annotationLayer"></g>
+            </svg>
+        </div>
+
+        <div class="scheme-tools">
+            <p class="tools-title">Обозначения</p>
+
+            <div class="tool-buttons">
+                <button type="button" class="tool-button" data-tool="gravity">
+                    Сила тяжести
+                </button>
+                <button type="button" class="tool-button" data-tool="normal">
+                    Реакция опоры
+                </button>
+                <button type="button" class="tool-button" data-tool="friction">
+                    Сила трения
+                </button>
+                <button type="button" class="tool-button" data-tool="tension">
+                    Сила тяги
+                </button>
+                <button type="button" class="tool-button" data-tool="velocity">
+                    Скорость
+                </button>
+                <button type="button" class="tool-button" data-tool="acceleration">
+                    Ускорение
+                </button>
+            </div>
+
+            <div class="scheme-actions">
+                <button type="button" id="rotateArrowButton" class="scheme-action">
+                    Повернуть на 45°
+                </button>
+                <button type="button" id="deleteArrowButton" class="scheme-action">
+                    Удалить выбранное
+                </button>
+                <button type="button" id="clearArrowsButton" class="scheme-action">
+                    Очистить обозначения
+                </button>
+            </div>
+
+            <p id="schemeHelp" class="scheme-help">
+                Выбери обозначение, затем нажми на схему. Стрелку можно перетащить мышью.
+            </p>
+        </div>
+    </div>
+</div>
+<div class="step-title">
+                <span class="step-number">2</span>
+                <div>
+                    <h2>Заполни таблицу «Дано»</h2>
+                    <p>Введи числа в те поля, которые известны из условия задачи. Остальные оставь пустыми.</p>
+                </div>
+            </div>
+
+            <div id="givenTable" class="given-table"></div>
+
+            <div class="step-title next-step">
+                <span class="step-number">3</span>
+                <div>
+                    <h2>Что нужно найти?</h2>
+                    <p>Выбери неизвестную физическую величину.</p>
+                </div>
+            </div>
+
+            <select id="findSelect" class="main-select">
+                <option value="">Выбери искомую величину</option>
+            </select>
+
+            <div class="step-title next-step">
+                <span class="step-number">4</span>
+                <div>
+                    <h2>Выбери формулу</h2>
+                    <p>Сайт предложит формулы для выбранной величины.</p>
+                </div>
+            </div>
+
+            <select id="formulaSelect" class="main-select" disabled>
+                <option value="">Сначала выбери, что найти</option>
+            </select>
+
+            <div id="formulaDescription" class="formula-description hidden"></div>
+<!-- Многошаговое решение -->
+<div class="step-title next-step">
+    <span class="step-number">5</span>
+    <div>
+        <h2>Составь решение</h2>
+        <div id="solutionSteps"></div>
+
+<button id="addFormulaButton" type="button" class="check-button">
+    + Добавить формулу
+</button>
+
+<div id="solutionResult" class="result hidden"></div>
+        <p>Добавляй формулы и последовательно решай задачу.</p>
+    </div>
+</div>
+
+<div id="solutionSteps" class="solution-steps"></div>
+
+<button type="button" id="addFormulaButton" class="check-button">
+    + Добавить формулу
+</button>
+
+<div id="solutionResult" class="result hidden"></div>
+            <div class="step-title next-step">
+                <span class="step-number">5</span>
+                <div>
+                    <h2>Подставь числа</h2>
+                    <p>Впиши числа в пустые поля формулы.</p>
+                </div>
+            </div>
+
+            <div id="substitutionArea" class="substitution-area">
+                <p class="muted">Сначала выбери формулу.</p>
+            </div>
+
+            <div class="step-title next-step">
+                <span class="step-number">6</span>
+                <div>
+                    <h2>Выполни вычисление</h2>
+                    <p>Введи полученный результат.</p>
+                </div>
+            </div>
+
+            <div class="answer-fields">
+                <label for="calculationInput">Результат вычисления</label>
+                <input id="calculationInput" type="number" step="any" placeholder="Например, 5">
+
+                <label for="answerInput">Ответ</label>
+                <div class="answer-row">
+                    <input id="answerInput" type="number" step="any" placeholder="Например, 5">
+                    <span id="answerUnit" class="unit-label">—</span>
+                </div>
+            </div>
+
+            <button id="checkButton" class="check-button">Проверить решение</button>
+            <div id="result" class="result hidden"></div>
+        </section>
+
+        <footer>
+            Physics Lab · Учимся понимать физику
+        </footer>
+    </main>
+</body>
+</html>
